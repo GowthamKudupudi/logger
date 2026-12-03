@@ -59,6 +59,10 @@ message("CMAKE_GENERATOR: ${CMAKE_GENERATOR} CMAKE_BUILD_TYPE: ${CMAKE_BUILD_TYP
 link_directories("${CMAKE_INSTALL_FULL_LIBDIR}")
 if (${CMAKE_SYSTEM_NAME} MATCHES "Darwin")
    link_directories(/opt/local/lib)
+   # Allow the logger dylib to leave symbols such as fflAllowedType and
+   # fflAllowedBlks undefined; the application or test defines them.
+   set (CMAKE_SHARED_LINKER_FLAGS
+      "${CMAKE_SHARED_LINKER_FLAGS} -Wl,-undefined,dynamic_lookup")
 endif()
 if(CMAKE_CONFIGURATION_TYPES)
   link_directories("../ferrybase/${BUILD_TARGET}/$(ConfigurationName)")
